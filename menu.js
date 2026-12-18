@@ -373,5 +373,12 @@ new MutationObserver(()=>{const card=sheet.querySelector('.card'),aw=card&&card.
  #gameReveal.is-opening .reveal-center{transform:scale(1.35);opacity:0;transition-duration:.55s}
  @media(prefers-reduced-motion:reduce){#gameReveal .reveal-bg,#gameReveal .reveal-cat,#gameReveal .reveal-center{transition-duration:.15s!important}}`;
  document.head.append(st);
- window.CWGameReveal=()=>{const el=document.getElementById('gameReveal');if(!el)return;el.classList.remove('is-opening');el.classList.add('is-on');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('is-opening')));setTimeout(()=>{el.classList.remove('is-on','is-opening')},2000)};
+ /* Semua variasi karakter kucing dipakai di transisi: tiap reveal ganti 4 pose, bergilir sampai semua tampil. */
+ const RCATS=['Cat_01_Hold_Potato','Cat_02_Point_Right','Cat_03_Point_Left','Cat_04_Point_Up','Cat_05_Run_Right','Cat_07_Wave','Cat_08_Jump_Cheer','Cat_09_Walk'].map(n=>'assets/'+n+'.png');
+ RCATS.forEach(s=>{const i=new Image();i.src=s});
+ let rcI=0;
+ window.CWGameReveal=()=>{const el=document.getElementById('gameReveal');if(!el)return;
+  const imgs=[...el.querySelectorAll('.reveal-cat')];
+  if(imgs.length&&RCATS.length){const n=RCATS.length,start=rcI;rcI=(rcI+1)%n;imgs.forEach((im,k)=>{im.src=RCATS[(start+k*2)%n]})}
+  el.classList.remove('is-opening');el.classList.add('is-on');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('is-opening')));setTimeout(()=>{el.classList.remove('is-on','is-opening')},2000)};
 })();
