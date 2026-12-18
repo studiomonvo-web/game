@@ -26,6 +26,7 @@ const BG=[scene('#bfe3ef','#8fbf78',tree(50,170)+tree(350,160)),scene('#27305c',
 const mkc=(k,x=10,y=9)=>({k,x,y,hx:x,hy:y,s:[]}),mkp=()=>({bg:0,text:'',c:[mkc('Kucing')]});
 let P;try{P=JSON.parse(localStorage.cw)}catch(e){}P=P||[mkp()];
 let pg=0,ci=0,cat=1,grid=0,run=0,rec=null,ac;
+const GX=72,GY=68;
 const page=()=>P[pg],cur=()=>page().c[ci];
 const live=c=>c.v||(c.v={r:0,z:1,h:0,m:'',sp:2,d:0});
 const clean=(k,v)=>['v','el','on','again'].includes(k)?undefined:v;
@@ -90,19 +91,31 @@ if(['setv','addv','if','until'].includes(t))add('x',t=='addv'?1:t=='setv'?0:10);
 if(t=='key')add('k','right',Object.entries(DIR));if(t=='touch')add('w','tepi',[['tepi','Tepi'],...Object.keys(ART).map(k=>[k,k])]);
 if(BOX.includes(t)){const body=document.createElement('div');body.className='body';body.list=b.c=b.c||[];b.c.forEach(k=>body.append(block(k)));d.append(body)}}
 return d}
-function drag(e,el){e.preventDefault();e.stopPropagation();const sx=e.clientX,sy=e.clientY,inPal=el.parentNode.id=='pal',box=el.parentNode;let g,take;
-const move=m=>{const dx=m.clientX-sx,dy=m.clientY-sy;if(!g){if(Math.hypot(dx,dy)<8)return;if(inPal&&Math.abs(dx)>Math.abs(dy)*2){$('#pal').scrollLeft-=m.movementX;return}
-g=document.createElement('div');g.className='ghost';if(inPal){take=[{t:el.data.t}];g.append(el.cloneNode(true))}else{const i=box.list.indexOf(el.data);take=box.list.splice(i);[...box.children].slice(i).forEach(x=>g.append(x))}document.body.append(g)}g.style.left=m.clientX-28+'px';g.style.top=m.clientY-30+'px'};
+function nearCode(C,x,y,pad){const r=C.getBoundingClientRect();return x>r.left-pad&&x<r.right+pad&&y>r.top-pad&&y<r.bottom+pad}
+function drag(e,el){e.preventDefault();e.stopPropagation();const sx=e.clientX,sy=e.clientY,inPal=el.parentNode.id=='pal',box=el.parentNode,C=$('#code');let g,take;
+const move=m=>{const dx=m.clientX-sx,dy=m.clientY-sy;if(!g){if(Math.hypot(dx,dy)<8)return;if(inPal&&Math.abs(dx)>Math.abs(dy)*2){const o=document.elementFromPoint(m.clientX,m.clientY);if(o&&o.closest('#pal')){$('#pal').scrollLeft-=m.movementX;return}}
+g=document.createElement('div');g.className='ghost';if(inPal){take=[{t:el.data.t}];g.append(el.cloneNode(true))}else{const i=box.list.indexOf(el.data);take=box.list.splice(i);[...box.children].slice(i).forEach(x=>g.append(x))}document.body.append(g)}g.style.left=m.clientX-28+'px';g.style.top=m.clientY-30+'px';g.classList.toggle('out',!nearCode(C,m.clientX,m.clientY,10))};
 const up=m=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
 if(!g){if(!inPal){const s=cur().s.find(s=>s.el.contains(el));if(s){halt();exec(cur(),s)}}return}g.remove();
-const C=$('#code'),hit=document.elementFromPoint(m.clientX,m.clientY),r=C.getBoundingClientRect();
+const r=C.getBoundingClientRect(),gr=g.getBoundingClientRect();
+/* titik lepas di dekat tepi kanvas dianggap di dalam */
+const near=nearCode(C,m.clientX,m.clientY,28),px=Math.min(Math.max(m.clientX,r.left+4),r.right-4),py=Math.min(Math.max(m.clientY,r.top+4),r.bottom-4);
+const hit=near?document.elementFromPoint(px,py):null;
 if(hit&&C.contains(hit)){let t=hit.closest('.body')||hit.closest('.stack');
-if(!t){t=[...C.children].find(s=>{const q=s.getBoundingClientRect();return m.clientX>q.left-40&&m.clientX<q.right+40&&Math.abs(m.clientY-q.top-31)<45})}
-if(t){const i=[...t.children].filter(x=>{const q=x.getBoundingClientRect();return q.left+q.width/2<m.clientX}).length;t.list.splice(i,0,...take)}
-else cur().s.push({x:Math.max(4,m.clientX-r.left+C.scrollLeft-28),y:Math.max(4,m.clientY-r.top+C.scrollTop-30),b:take})}
+if(!t){let best=null,bd=1e9;[...C.children].forEach(s=>{const q=s.getBoundingClientRect(),dd=Math.hypot(Math.max(q.left-px,px-q.right,0),Math.max(q.top-py,py-q.bottom,0));if(dd<bd){bd=dd;best=s}});if(best&&bd<70)t=best}
+if(t){const i=[...t.children].filter(x=>{const q=x.getBoundingClientRect();return q.left+q.width/2<px}).length;t.list.splice(i,0,...take)}
+else{const gw=gr.width,gh=gr.height,ox=px-r.left+C.scrollLeft,oy=py-r.top+C.scrollTop;
+ const gx0=Math.round((ox-gw/2)/GX),gy0=Math.round((oy-gh/2)/GY);
+ const rects=[...C.children].map(s=>({x:s.offsetLeft,y:s.offsetTop,w:s.offsetWidth,h:s.offsetHeight}));
+ const busy=(x,y)=>rects.some(q=>x<q.x+q.w+6&&x+gw+6>q.x&&y<q.y+q.h+6&&y+gh+6>q.y);
+ let best=null;
+ for(let dx=-8;dx<=8;dx++)for(let dy=-8;dy<=8;dy++){const x=Math.max(0,(gx0+dx)*GX),y=Math.max(0,(gy0+dy)*GY);if(busy(x,y))continue;const dd=dx*dx+dy*dy;if(!best||dd<best.d)best={x,y,d:dd}}
+ if(!best)best={x:Math.max(0,gx0*GX),y:Math.max(0,gy0*GY)};
+ cur().s.push({x:best.x,y:best.y,b:take})}}
+/* lepas di luar kanvas = blok dibuang (dari palet = batal) */
 cur().s=cur().s.filter(s=>s.b.length);code();store()};
 addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up)}
-function code(){const C=$('#code');C.innerHTML='';cur().s.forEach(s=>{const d=s.el=document.createElement('div');d.className='stack';d.list=s.b;d.style.left=s.x+'px';d.style.top=s.y+'px';s.b.forEach(b=>d.append(block(b)));C.append(d)});C.onpointerdown=e=>{const b=e.target.closest('.b');if(b)drag(e,b)}}
+function code(){const C=$('#code');C.innerHTML='';cur().s.forEach(s=>{s.x=Math.max(0,Math.round(s.x/GX)*GX);s.y=Math.max(0,Math.round(s.y/GY)*GY);const d=s.el=document.createElement('div');d.className='stack';d.list=s.b;d.style.left=s.x+'px';d.style.top=s.y+'px';s.b.forEach(b=>d.append(block(b)));C.append(d)});C.onpointerdown=e=>{const b=e.target.closest('.b');if(b)drag(e,b)}}
 function btn(to,d,label,fn,col){const b=document.createElement('button');b.className='r';b.title=b.ariaLabel=label;b.innerHTML=ic(d);if(col)b.style.cssText=`background:${col};color:#fff`;b.onclick=fn;$(to).append(b);return b}
 function thumb(to,html,on,pick,del){const d=document.createElement('div');d.className='th'+(on?' on':'');d.innerHTML=html;d.onclick=pick;if(del){const x=document.createElement('span');x.className='x';x.textContent='×';x.onclick=e=>{e.stopPropagation();halt();del();store();ui()};d.append(x)}$(to).append(d)}
 function choose(items,done){const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;background:#000a;display:flex;flex-wrap:wrap;gap:12px;align-content:center;justify-content:center;padding:20px;z-index:8';items.forEach((h,i)=>{const b=document.createElement('button');b.style.cssText='width:100px;height:80px;border-radius:14px;background:#fff;overflow:hidden';b.innerHTML=h;b.onclick=()=>{done(i);o.remove();store();ui()};o.append(b)});o.onclick=e=>e.target==o&&o.remove();document.body.append(o)}
