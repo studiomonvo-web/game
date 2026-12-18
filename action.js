@@ -217,7 +217,8 @@ function guide(){if(typeof matchMedia==='function'&&matchMedia('(max-width:720px
 const instructionEl=(()=>{const e=document.createElement('div');e.id='game-instruction';e.setAttribute('aria-live','polite');e.innerHTML='<b>INSTRUKSI</b><span></span>';document.getElementById('wrap').appendChild(e);return e})();
 function updateInstruction(){
  if(!instructionEl)return;
- const visible=!!s&&!gameOn&&document.getElementById('mn')?.style.display!=='flex';
+ const ready=!!s&&(s.fresh||s.p=='done');
+  const visible=ready&&!gameOn&&document.getElementById('mn')?.style.display!=='flex';
  instructionEl.style.display=visible?'flex':'none';
  if(!visible)return;
  let h=s.fresh?'Ketuk layar untuk mulai':s.p=='done'?'Ketuk untuk lanjut':(s.m&&s.m.help&&s.m.help[s.p]);
