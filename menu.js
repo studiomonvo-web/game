@@ -213,7 +213,7 @@ function menu(){close();window.CW500_ACTIVE=null;paused=true;mn.style.display='f
   sw.addEventListener('pointerup',swEnd);sw.addEventListener('pointercancel',()=>{if(dx0===null)return;dx0=null;track.style.transition='transform .25s ease';setX(-SW)});
   mn.addEventListener('click',e=>{if(Date.now()-swiped<450){e.preventDefault();e.stopPropagation()}},true);}}
 function start(i){window.CWKUNCI=((DB[tab]||[])[i]||[])[2];mn.style.display='none';home.style.display='block';if(tab=='CODING')return coding(i);
- item=DB[tab][i];seen=false;guess=0;window.CWMENU_POS={tab,idx:i};window.CW500_ACTIVE=(item[9]&&item[9].menuIdx===i&&item[9].lv===tab)?item[9]:null;show(find(item[0]))}
+ item=DB[tab][i];seen=false;guess=0;window.CWMENU_POS={tab,idx:i};window.CW500_ACTIVE=(item[9]&&item[9].menuIdx===i&&item[9].lv===tab)?item[9]:null;show(find(item[0]));if(window.CWGameReveal)window.CWGameReveal()}
 const ARTI={
 'Ubi Panas':['meniup ubi sampai hangat.','Bagian dalam ubi lama dinginnya, jadi belah dan tiup dulu sebelum digigit.'],
 'Balon':['meniup balon sampai besar.','Makin banyak udara masuk, karetnya makin meregang. Kalau kepenuhan, pecah.'],
@@ -314,18 +314,64 @@ ${S} .awan .f{font-size:19px!important}
 ${S} .awan .row .btn{font-size:15.5px!important;padding:5px 12px!important;margin-top:5px!important}
 ${S} .awan .row .skipdemo{font-size:14px!important;color:#7a6a58!important;margin-top:16px!important;padding:6px 10px!important}
 @keyframes pop{from{scale:.6;opacity:0}}`;
-document.head.append(st)}
+	document.head.append(st)}
 
-/* Dialog ala game: satu kalimat per ketukan, diketik, menempel di atas kucing. */
-{let timer;const rePlace=()=>{const a=document.querySelector('#sheet .awan');if(!a||!a.dataset.ok)return;const w=a.offsetWidth,h=a.offsetHeight;if(!w)return;a.style.left=((innerWidth-w)/2)+'px';a.style.top=Math.max(8,innerHeight-h-14)+'px'};addEventListener('resize',rePlace);addEventListener('orientationchange',()=>setTimeout(rePlace,120));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(rePlace);addEventListener('load',rePlace);
+	/* Lesson card: modal center, compact, tanpa scroll untuk isi singkat. */
+	{const st=document.createElement('style');st.textContent=`
+	 html body #sheet#sheet{place-items:center!important;padding:12px!important;overflow:hidden!important}
+	 html body #sheet#sheet .card{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;padding:0!important;display:block!important;overflow:hidden!important;pointer-events:none!important}
+	 html body #sheet#sheet .card>.awan{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(680px,96vw)!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:clamp(52px,12vh,76px) clamp(20px,6vw,42px) 24px!important;background-size:100% 100%!important;box-sizing:border-box!important;pointer-events:auto!important}
+	 html body #sheet#sheet .awan h2,html body #sheet#sheet .awan p{font-size:clamp(13px,2.1vw,16px)!important;line-height:1.18!important;min-height:0!important;margin:2px 0!important;text-align:center!important}
+	 html body #sheet#sheet .awan .f{font-size:clamp(15px,2.4vw,19px)!important;line-height:1.15!important;margin:3px 0!important}
+	 html body #sheet#sheet .awan .row{gap:4px!important;margin-top:5px!important;flex-direction:row!important;justify-content:center!important;flex-wrap:nowrap!important}
+	 html body #sheet#sheet .awan .row .btn{font-size:clamp(14px,2.4vw,17px)!important;padding:4px 10px!important;margin:0!important;white-space:nowrap!important}
+	 @media(max-height:520px){html body #sheet#sheet .card>.awan{padding-top:48px!important;padding-bottom:16px!important}html body #sheet#sheet .awan h2,html body #sheet#sheet .awan p{font-size:14px!important;line-height:1.15!important}}
+	 `;document.head.append(st)}
+
+	/* Dialog ala game: satu kalimat per ketukan, diketik, selalu center viewport. */
+	{let timer;const rePlace=()=>{const a=document.querySelector('#sheet .awan');if(!a||!a.dataset.ok)return;const w=a.offsetWidth,h=a.offsetHeight;if(!w)return;a.style.left='50%';a.style.top='50%';a.style.transform='translate(-50%,-50%)'};addEventListener('resize',rePlace);addEventListener('orientationchange',()=>setTimeout(rePlace,120));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(rePlace);addEventListener('load',rePlace);
 new MutationObserver(()=>{const card=sheet.querySelector('.card'),aw=card&&card.querySelector('.awan');if(!aw||aw.dataset.ok)return;aw.dataset.ok=1;clearInterval(timer);
  const row=aw.querySelector('.row');
  const h=aw.querySelector('h2');if(h){const t=h.textContent.trim();if(t.startsWith('Tebak dulu:')){aw.dataset.judul='Tebak dulu';h.textContent=t.slice(11).trim()}else{aw.dataset.judul=t;h.remove()}}
  const lines=aw.querySelector('.grid')?[]:[...aw.children].filter(e=>e.matches('h2,p,.f')).flatMap(e=>{const t=e.matches('p')&&e.textContent.match(/[^.!?]+[.!?]+(\s|$)|[^.!?]+$/g);if(!t||e.textContent.length<90)return[e];const out=t.map(x=>{const n=document.createElement('p');n.textContent=x.trim();e.before(n);return n});e.remove();return out});let i=0,full='';
- const place=()=>{const c=window.CATPOS||{x:innerWidth/2,top:innerHeight*.5},w=aw.offsetWidth,h=aw.offsetHeight,l=Math.max(6,Math.min(innerWidth-w-6,c.x-w/2));
-  aw.style.left=(innerWidth-w)/2+'px';aw.style.top=Math.max(8,innerHeight-h-14)+'px';aw.style.setProperty('--t',Math.max(30,Math.min(w-46,c.x-l-9))+'px')};
+	 const place=()=>{const c=window.CATPOS||{x:innerWidth/2,top:innerHeight*.5},w=aw.offsetWidth,h=aw.offsetHeight,l=Math.max(6,Math.min(innerWidth-w-6,c.x-w/2));
+	  aw.style.left='50%';aw.style.top='50%';aw.style.transform='translate(-50%,-50%)';aw.style.setProperty('--t',Math.max(30,Math.min(w-46,c.x-l-9))+'px')};
  const show=()=>{lines.forEach((e,k)=>e.style.display=k==i?'':'none');const e=lines[i];full=e.textContent.trim();let n=0;e.textContent='';if(row)row.style.display='none';
   clearInterval(timer);timer=setInterval(()=>{e.textContent=full.slice(0,++n);place();if(n>=full.length)done()},24)};
  const done=()=>{clearInterval(timer);timer=0;lines[i].textContent=full;if(row&&i==lines.length-1)row.style.display='';place()};
  card.addEventListener('click',e=>{if(e.target.closest('button')||!lines.length)return;if(timer)done();else if(i<lines.length-1){i++;show()}});
  lines.length?show():place()}).observe(sheet,{childList:true})}
+
+
+/* Popup hit targets + brief ocean-blue reveal when entering a selected game. */
+(()=>{
+ const st=document.createElement('style');
+ st.textContent=`
+ html body #sheet#sheet .card>.ehasil{pointer-events:auto!important;position:relative!important;width:min(620px,96vw,calc(92dvh * 1.231))!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;overflow:visible!important;box-sizing:border-box!important;padding:clamp(74px,12vh,104px) clamp(22px,9%,64px) 28px!important;background-size:100% 100%!important}
+ html body #sheet#sheet#sheet#sheet .ehasil .isiteks{width:100%!important;max-height:none!important;min-height:0!important;height:auto!important;overflow:visible!important;overflow-y:visible!important;scrollbar-width:none!important}
+ html body #sheet#sheet#sheet#sheet .ehasil .isiteks::-webkit-scrollbar{display:none!important}
+ html body #sheet#sheet#sheet#sheet .ehasil .x{pointer-events:auto!important;z-index:30!important;right:13%!important;top:3%!important;width:clamp(34px,5vw,44px)!important;height:clamp(34px,5vw,44px)!important;display:grid!important;place-items:center!important;padding:0!important;border-radius:50%!important;background:linear-gradient(180deg,#51d5ff,#168ec9)!important;border:3px solid #fff7df!important;box-shadow:0 4px 0 #0872a8!important;color:#fff!important;-webkit-text-stroke:0!important;font:900 25px/1 system-ui!important;text-shadow:0 1px 2px #07547c!important;cursor:pointer!important;touch-action:manipulation!important}
+ #gameReveal{position:fixed;inset:0;z-index:9998;display:none;overflow:hidden;pointer-events:none;background:#0a64a0}
+ #gameReveal.is-on{display:block}
+ #gameReveal .reveal-bg{position:absolute;inset:-10%;background:repeating-conic-gradient(from 0deg at 50% 50%,#0a5d95 0deg 7.5deg,#0b83c1 7.5deg 15deg);clip-path:none;opacity:1;transition:opacity 1.85s ease}
+ #gameReveal.is-opening .reveal-bg{opacity:.04}
+ #gameReveal .reveal-bg:after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,#c9f3ff 0,#3ab4e4 13%,#0b83c1 26%,transparent 52%);opacity:.9}
+ #gameReveal .reveal-cats{position:absolute;inset:0}
+ #gameReveal .reveal-cat{position:absolute;width:clamp(150px,38vh,340px);height:clamp(150px,38vh,340px);object-fit:contain;clip-path:none;filter:drop-shadow(0 10px 0 #03446c88);scale:.03;opacity:0}
+ #gameReveal.is-on .reveal-cat{animation:peekaboo 2s cubic-bezier(.22,.8,.25,1) both}
+ #gameReveal .rc-tl{left:-1%;top:-6%;rotate:155deg}
+ #gameReveal .rc-tr{right:-1%;top:-6%;rotate:205deg}
+ #gameReveal .rc-bl{left:-1%;bottom:-6%;rotate:20deg}
+ #gameReveal .rc-br{right:-1%;bottom:-6%;rotate:-20deg}
+ @keyframes peekaboo{0%,7%{scale:.03;opacity:0}19%{scale:1;opacity:1}71%{scale:1;opacity:1}84%{scale:.66;opacity:.88}100%{scale:.03;opacity:0}}
+ #gameReveal .reveal-center{position:absolute;left:50%;top:50%;translate:-50% -50%;width:clamp(86px,14vw,150px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:#bdefffcc;box-shadow:0 0 0 9px #d9f7ff66,0 0 58px #d5f8ff;transform:scale(.2);transition:transform .45s cubic-bezier(.2,1.6,.4,1)}
+ #gameReveal .paw{position:relative;display:block;width:60%;height:60%}
+ #gameReveal .paw svg{position:absolute;width:60%;height:60%;filter:drop-shadow(0 2px 0 #fff)}
+ #gameReveal .paw svg:first-child{left:0;top:2%;rotate:-14deg}
+ #gameReveal .paw svg:last-child{right:0;bottom:0;rotate:12deg}
+ #gameReveal.is-on .reveal-center{transform:scale(1)}
+ #gameReveal.is-opening .reveal-center{transform:scale(1.35);opacity:0;transition-duration:.55s}
+ @media(prefers-reduced-motion:reduce){#gameReveal .reveal-bg,#gameReveal .reveal-cat,#gameReveal .reveal-center{transition-duration:.15s!important}}`;
+ document.head.append(st);
+ window.CWGameReveal=()=>{const el=document.getElementById('gameReveal');if(!el)return;el.classList.remove('is-opening');el.classList.add('is-on');requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('is-opening')));setTimeout(()=>{el.classList.remove('is-on','is-opening')},2000)};
+})();

@@ -38,7 +38,7 @@ const play=n=>{log.push([clock,n]);if(ac&&!mute&&!manual)synth(ac,n,ac.currentTi
 /* ---------- gambar ---------- */
 const el=(x,y,rx,ry,f,st,lw=4,r=0)=>{X.beginPath();X.ellipse(x,y,Math.abs(rx),Math.abs(ry),r,0,7);if(f){X.fillStyle=f;X.fill()}if(st){X.strokeStyle=st;X.lineWidth=lw;X.stroke()}};
 const line=(p,c,w)=>{X.beginPath();p.forEach((q,i)=>i?X.lineTo(...q):X.moveTo(...q));X.strokeStyle=c;X.lineWidth=w;X.lineCap=X.lineJoin='round';X.stroke()};
-const rawTxt=(t,x,y,sz,c=INK)=>{X.font=`800 ${sz}px "Baloo 2",system-ui`;X.textAlign='center';X.lineWidth=sz/4;X.strokeStyle='#fff4d6';X.lineJoin='round';X.strokeText(t,x,y);X.fillStyle=c;X.fillText(t,x,y)};
+const rawTxt=(t,x,y,sz,c=INK)=>{X.font=`700 ${sz}px "Baloo 2",system-ui`;X.textAlign='center';X.lineWidth=Math.max(1.5,sz*.075);X.strokeStyle='#fff4d6';X.lineJoin='round';X.strokeText(t,x,y);X.fillStyle=c;X.fillText(t,x,y)};
 const txt=(t,x,y,sz,c=INK)=>rawTxt(CWT(t),x,y,sz,c);
 const paw=(x,y,r=13)=>{el(x,y,r,r*.85,'#fff7f0','#7a564e',3);line([[x-3,y+3],[x-3,y+9]],'#7a564e',2);line([[x+4,y+3],[x+4,y+9]],'#7a564e',2)};
 function face(F,mood){const[l,r]=F.e,[mx,my]=F.m;
@@ -76,7 +76,7 @@ function cat0(x,y,o={}){if(o.mood=='blow'){const b=Math.sin(T*6);o={...o,sy:(o.s
 const MOODS={};let tapT=-9,tapX=0,tapY=0;
 addEventListener('pointerdown',e=>{tapT=T;tapX=e.clientX;tapY=e.clientY},true);
 /* Emote gambar vektor (tanpa emoji). */
-const EMO={happy:['heart','#ff5d8f'],shock:['bang','#ef476f'],pain:['drop','#5ec8f2'],hot:['drop','#5ec8f2'],dizzy:['star','#ffd23f'],focus:['spark','#fff'],blow:['puff','#fff'],idle:['none','']};
+const EMO={happy:['heart','#ff5d8f'],shock:['bang','#ef476f'],pain:['drop','#5ec8f2'],hot:['drop','#5ec8f2'],dizzy:['none',''],focus:['none',''],blow:['puff','#fff'],idle:['none','']};
 function bintang(x,y,r,c,n=5,in_=.45){X.beginPath();for(let i=0;i<n*2;i++){const a=i*Math.PI/n-1.57,q=i%2?r*in_:r;X.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}X.closePath();X.fillStyle=c;X.strokeStyle='#3a2b45';X.lineWidth=3;X.lineJoin='round';X.stroke();X.fill()}
 function emote(x,y,mood,s,age){const[k,c]=EMO[mood]||EMO.idle;if(k=='none')return;const pop=1+Math.max(0,.3-age)*2;
  for(let i=0;i<2;i++){const px=x+(i?-1:1)*76*s,py=y-(215+i*24)*s+Math.sin(T*5+i*2.4)*6,r=(15-i*4)*s*pop;
@@ -96,7 +96,7 @@ function juice(){const r=X.canvas.getBoundingClientRect(),t=T-tapT;
   const k=w<.45?1+Math.sin(w/.45*3.14)*.35-Math.max(0,.2-w)*4:1;X.save();X.translate(W/2,H*.27);X.scale(k,k);X.rotate(-.05);aksi('BERHASIL!',0,0,W*.8);X.restore()}
  const o=(paused||s.fresh)?1:(T-J.t0)/.24;if(o<1){X.fillStyle='#3a2b45';X.beginPath();X.rect(0,0,W,H);X.arc(W/2,G-100,Math.max(1,o*o*Math.hypot(W,H)),0,7,true);X.fill()}}
 let mTrain=null,mPiano=null,mEgg=null,mBike=null,mTree=null;
-function montageDraw(){const cyc=Math.floor(clock/2.6)%6,t=(clock%2.6)/2.6;
+function montageDraw(){const cyc=Math.floor(clock/2.6)%5,t=(clock%2.6)/2.6;
  const simg=(svg,vb)=>{const im=new Image();im.src='data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}">${svg}</svg>`);return im};
  if(!mTrain){mTrain=simg('<path d="M-20-140h-130M-40-100h-170M-10-60h-110" stroke="#fff" stroke-width="6" opacity=".7" stroke-linecap="round"/><rect x="0" y="-170" width="540" height="150" rx="22" fill="#ef476f"/><path d="M540-170H560Q600-170 600-120V-20H540Z" fill="#c9304f"/><rect x="0" y="-120" width="540" height="14" fill="#ffd166"/><rect x="40" y="-155" width="80" height="50" rx="10" fill="#bfe8ff"/><rect x="160" y="-155" width="80" height="50" rx="10" fill="#bfe8ff"/><rect x="280" y="-155" width="80" height="50" rx="10" fill="#bfe8ff"/><rect x="400" y="-155" width="80" height="50" rx="10" fill="#bfe8ff"/><rect x="545" y="-150" width="40" height="45" rx="8" fill="#bfe8ff"/><circle cx="60" cy="-48" r="9" fill="#4a3b36"/><circle cx="160" cy="-48" r="9" fill="#4a3b36"/><circle cx="380" cy="-48" r="9" fill="#4a3b36"/><circle cx="480" cy="-48" r="9" fill="#4a3b36"/><circle cx="590" cy="-48" r="9" fill="#ffe27a"/>','-200 -220 820 300');
   mPiano=simg('<path d="M-80-100L-62-142H80V-100Z" fill="#4b3f55"/><rect x="-80" y="-100" width="160" height="100" rx="10" fill="#2f2538"/><rect x="-68" y="-72" width="128" height="24" fill="#fff"/><rect x="-45" y="-72" width="8" height="24" fill="#2f2538"/><rect x="-15" y="-72" width="8" height="24" fill="#2f2538"/><rect x="15" y="-72" width="8" height="24" fill="#2f2538"/><rect x="45" y="-72" width="8" height="24" fill="#2f2538"/>','-110 -170 220 200');
@@ -106,12 +106,12 @@ function montageDraw(){const cyc=Math.floor(clock/2.6)%6,t=(clock%2.6)/2.6;
  if(cyc==0){bg('#bfe8ff');const tx=-260+t*(W+520),cx0=W*.68,tHit=Math.max(.18,Math.min(.8,(cx0-150)/(W+520)));
   line([[0,G+16],[W,G+16]],'#8a6a4a',5);for(let i=0;i<14;i++)line([[i*(W/13),G+6],[i*(W/13),G+26]],'#6d4c2f',4);
   if(mTrain.complete&&mTrain.naturalWidth)X.drawImage(mTrain,tx,G-106,560,203);
-  if(t<tHit){if(!catAct('idle',cx0,G,{h:238}))cat(cx0,G,{key:'t',mood:'focus'})}else{const q=(t-tHit)/(1-tHit),fy=G-Math.sin(q*3.14)*150;if(!catAct('dizzy',cx0+q*170,fy,{h:238,rot:q*6.3}))cat(cx0+q*170,fy,{key:'t',rot:q*6.3,mood:'dizzy'})}
+  if(t<tHit)cat(cx0,G,{key:'t',mood:'focus'});else{const q=(t-tHit)/(1-tHit);cat(cx0+q*170,G-Math.sin(q*3.14)*150,{key:'t',rot:q*6.3,mood:'dizzy'})}
   aksi('DUARR!',W/2,92,W*.8);return}
  if(cyc==1){bg('#c9f0c0');line([[0,G+14],[W,G+14]],'#8a8f96',8);
   const bx=-140+t*(W+280),bob=Math.abs(Math.sin(clock*7))*4;
   if(mBike.complete&&mBike.naturalWidth)X.drawImage(mBike,bx-70,G-140+bob,140,140);
-  if(!catAct('bike',bx,G-58+bob,{h:150,hz:12}))pose(bx,G-58+bob,'run',{sc:.62});
+  pose(bx,G-58+bob,'run',{sc:.62});
   aksi('GOWES!',W/2,92,W*.8);return}
  if(cyc==2){bg('#ffe5b4');const ex=W*.58;
   if(t<.62){const ey=-40+Math.pow(t/.62,2)*(G+24);if(mEgg.complete&&mEgg.naturalWidth)X.drawImage(mEgg,ex-52,ey-40,104,64)}
@@ -123,19 +123,12 @@ function montageDraw(){const cyc=Math.floor(clock/2.6)%6,t=(clock%2.6)/2.6;
    X.beginPath();X.moveTo(W*.68,0);X.lineTo(W*.6,G*.5);X.lineTo(W*.67,G*.5);X.lineTo(W*.56,G);X.strokeStyle='#ffe600';X.lineWidth=6;X.stroke()}
   for(let i=0;i<16;i++){const rx=(i*173)%W,ry=((clock*260+i*61)%(H+40))-20;line([[rx,ry],[rx-8,ry+22]],'#bfe3ff',2.5)}
   const tx2=W*.72;if(mTree.complete&&mTree.naturalWidth)X.drawImage(mTree,tx2-75,G-215,150,215);else{line([[tx2,G],[tx2,G-120]],'#7a4a2b',9);el(tx2,G-150,52,44,'#2f9e77',INK,3)}
-  if(!catAct(fl>.3?'scared':'idle',W*.42,G,{h:238,rot:fl>.3?Math.sin(clock*40)*.06:0}))cat(W*.42,G,{key:'t',mood:fl>.3?'shock':'focus',rot:fl>.3?Math.sin(clock*40)*.06:0});
+  cat(W*.42,G,{key:'t',mood:fl>.3?'shock':'focus',rot:fl>.3?Math.sin(clock*40)*.06:0});
   aksi('KRAKA-BOOM!',W/2,92,W*.85);return}
- if(cyc==4){/* Panggung gesture: semua animasi kucing yang lengkap dipertunjukkan bergilir. */
-  bg('#ffd6a5');
-  const SHOW=['idle','walk','run','jump','land','win','happy','laugh','dance','wave','sleep','peek','sit','listen','observe','point','hold','push','pull','pullHard','lift','carry','sweep','wash','brush','climb','bike','roll','tap','pour','flash','wait','shock','scared','dizzy','stumble','hurt'];
-  const idx=Math.floor(clock/.7)%SHOW.length,st=SHOW[idx];
-  if(!catAct(st,W*.5,G-6,{h:252,hz:8,dir:idx%2?-1:1}))cat(W*.5,G,{key:'t',mood:'focus'});
-  txt('GESTUR '+(idx+1)+' DARI '+SHOW.length+': '+st.replace(/([a-z])([A-Z])/g,'$1 $2'),W/2,H*.16,22,'#3a2b45');
-  return}
  bg('#bfe8ff');const px2=W*.62,py2=-180+Math.pow(Math.min(1,t*1.12),2)*(G+71);
  line([[px2,0],[px2,py2-30]],'#4a3b36',4);
  if(mPiano.complete&&mPiano.naturalWidth)X.drawImage(mPiano,px2-110,py2-85,220,200);
- if(!catAct(t>.75?'shock':'observe',W*.34,G,{h:238,rot:t>.75?.15:0}))cat(W*.34,G,{key:'t',mood:t>.75?'shock':'focus',rot:t>.75?.15:0});
+ cat(W*.34,G,{key:'t',mood:t>.75?'shock':'focus',rot:t>.75?.15:0});
  if(t>.85){aksi('BONK!',px2,Math.max(96,G-170),W*.55);for(let i=0;i<5;i++)el(px2-60+i*30,G-6,10,5,'#0002')}}
 function react(x,y,key,mood,s){let m=MOODS[key];if(!m||m.mood!=mood)m=MOODS[key]={mood,t:T};
  const age=T-m.t,p=X.getTransform().transformPoint({x,y:y-120*s}),r=X.canvas.getBoundingClientRect(),
@@ -178,20 +171,24 @@ const shards=(x,y,n=12,c2=['#ef476f','#ff8fa8','#d9345c'])=>{if(!s)return;n=Math
 function drawfx(f){const X_=X;
  if(f.k=='s'){X.save();X.translate(f.x,f.y);X.rotate(f.rot||0);X.globalAlpha=Math.max(0,Math.min(1,f.t*1.6));X.beginPath();X.moveTo(-f.r,f.r*.6);X.lineTo(f.r,0);X.lineTo(-f.r*.3,-f.r);X.closePath();X.fillStyle=f.c;X.fill();X.strokeStyle=INK;X.lineWidth=2;X.lineJoin='round';X.stroke();X.restore()}
  else if(f.k=='r'){const q=1-f.t/.35;X.save();X.globalAlpha=Math.max(0,1-q);el(f.x,f.y,f.r*q,f.r*q*.7,null,'#fff',7*(1-q)+1);X.restore()}
- else if(f.k=='p'){const q=1-f.t/.5;X.save();X.translate(f.x,f.y);X.rotate(f.rot+q*.3);X.globalAlpha=Math.min(1,f.t*3);bintang(0,0,34*(1+q*.7),f.c,9,.55);X.restore()}
- else if(f.k=='u'){X.save();X.globalAlpha=Math.max(0,f.t*1.5);el(f.x,f.y,f.r*(1.4-f.t),f.r*(1.4-f.t),f.c);X.restore()}
+	else if(f.k=='p'){const q=1-f.t/.5;X.save();X.translate(f.x,f.y);X.globalAlpha=Math.min(1,f.t*3);X.strokeStyle=f.c;X.lineWidth=3;X.beginPath();X.arc(0,0,10+q*28,0,Math.PI*2);X.stroke();line([[-4-q*18,0],[4+q*18,0]],f.c,3);line([[0,-4-q*18],[0,4+q*18]],f.c,3);X.restore()}
+	else if(f.k=='water'){const q=Math.max(0,Math.min(1,f.t/f.life));X.save();X.translate(f.x,f.y);X.globalAlpha=q;X.fillStyle=f.c;X.beginPath();X.moveTo(0,-f.r);X.bezierCurveTo(f.r*.9,-f.r*.1,f.r*.65,f.r,0,f.r);X.bezierCurveTo(-f.r*.65,f.r,-f.r*.9,-f.r*.1,0,-f.r);X.fill();X.strokeStyle='#2f86d6';X.lineWidth=1.5;X.stroke();X.restore()}
+	else if(f.k=='u'){X.save();X.globalAlpha=Math.max(0,f.t*1.5);el(f.x,f.y,f.r*(1.4-f.t),f.r*(1.4-f.t),f.c);X.restore()}
  else el(f.x,f.y,f.r*f.t,f.r*f.t,f.c,INK,1.5)}
 const say=(w,shake=0)=>{s.word=w;s.wt=1.2;s.shake=shake;if(shake>=10)s.beku=.04};
+const waterSplash=(x,y,n=9)=>{if(!s)return;for(let i=0;i<n;i++){const a=-Math.PI+(i/(n-1))*Math.PI,v=90+Math.random()*110,r=4+Math.random()*4,life=.65+Math.random()*.35;s.fx.push({x:x+(Math.random()-.5)*18,y:y+(Math.random()-.5)*8,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,t:life,life,r,c:['#4dd0e1','#bfeeff','#7bdff2'][i%3],k:'water'})}};
 const steam=(x,y,n=3)=>{for(let k=0;k<n;k++){const q=(T*.8+k/n)%1;X.globalAlpha=(1-q)*.85;line([[x+k*14-14,y-q*60],[x+k*14-6,y-18-q*60],[x+k*14-14,y-36-q*60]],'#fff',6)}X.globalAlpha=1};
-/* Bar di atas kepala kucing (gaya mockup): ruler krem + tick marks, zona hijau di tengah,
-   jarum merah segitiga ganda di posisi nilai, label teks di kiri atas bar. */
-const bar=(v,label,c,x,y)=>{if(typeof matchMedia==='function'&&matchMedia('(max-width:720px)').matches)return;const q=Math.max(0,Math.min(1,v));X.save();X.lineCap='round';
- X.beginPath();X.moveTo(x-75,y+14);X.lineTo(x+75,y+14);X.strokeStyle='#fff4d6';X.lineWidth=13;X.stroke();
- if(q>0){X.beginPath();X.moveTo(x-75+Math.min(3,75*q),y+14);X.lineTo(x-75+150*q,y+14);X.strokeStyle=c;X.lineWidth=13;X.stroke()}
- X.strokeStyle='rgba(74,59,54,.35)';X.lineWidth=2;for(let i=0;i<=4;i++){X.beginPath();X.moveTo(x-75+i*37.5,y+8);X.lineTo(x-75+i*37.5,y+20);X.stroke()}
- X.restore();rawTxt(CWT(label),x,y,17,q>.65?'#111111':INK)};
+/* Semua meter memakai satu bahasa visual: ruler krem, zona hijau, tick,
+   dan jarum kotak. Tidak ada capsule/ellipse meter yang membuat UI campur-aduk. */
+const ruler=(x,y,w,q,c='#ff8fa8',lo=-1,hi=-1)=>{const v=Math.max(0,Math.min(1,q)),x0=x-w/2,h=12;X.save();
+ X.fillStyle='#fff4d6';X.fillRect(x0,y,w,h);
+ if(lo>=0&&hi>=0){X.fillStyle='#57b47e';X.fillRect(x0+w*lo,y,w*(hi-lo),h)}
+ else if(v>0){X.fillStyle=c;X.fillRect(x0,y+2,w*v,h-4)}
+ X.strokeStyle='rgba(74,59,54,.38)';X.lineWidth=2;for(let i=0;i<=4;i++){const tx=x0+i*w/4;X.beginPath();X.moveTo(tx,y-2);X.lineTo(tx,y+h+2);X.stroke()}
+ X.fillStyle='#e5485d';X.beginPath();X.moveTo(x0+w*v,y-7);X.lineTo(x0+w*v-6,y-1);X.lineTo(x0+w*v+6,y-1);X.closePath();X.fill();X.strokeStyle=INK;X.lineWidth=2;X.stroke();X.restore()};
+const bar=(v,label,c,x,y)=>{const q=Math.max(0,Math.min(1,v)),w=Math.max(88,Math.min(150,W*.28));ruler(x,y-2,w,q,c);rawTxt(CWT(label),x,y-10,Math.max(12,Math.min(15,W*.027)),q>.65?'#111111':INK)};
 const go=(p)=>{s.p=p;s.t=0};
-const win=(t)=>{go('done');s.msg=t;s.beku=.06;s.shake=11;play('bonk');play('yay');burst(W/2,H*.4,14,['#ffd23f','#ff5d8f','#fff','#4dd0e1'],170)};
+const win=(t)=>{go('done');s.msg=t;s.beku=.06;s.shake=11;play('bonk');play('yay');burst(W/2,H*.4,14,['#ffd23f','#ff5d8f','#fff','#4dd0e1'],170);waterSplash(W/2,H*.4,12)};
 
 /* ---------- petunjuk arah & gestur untuk SEMUA mini-game ----------
    Teks kiri-atas tanpa kotak (gaya garis tepi krem, sama seperti teks lain):
@@ -246,7 +243,7 @@ const UBI={help:{ready:'Tap untuk GIGIT ubinya!',hot:'Aduh, masih panas! Tunggu 
  draw(){bg('#ffd9a8');const cx=W/2+s.x,hot=s.p=='hot',hop=hot?Math.abs(Math.sin(s.t*9))*32:0,k=1.15;
   el(cx,G+4,95-hop*.4,13,'#0002');s.focus=[cx,G-hop-120,155];X.save();X.translate(cx,G-hop);X.scale(k,k);
   const mood=hot?'pain':s.p=='bite'?(s.t<.35?'happy':'shock'):s.p=='cool'?(s.puff>0?'blow':'shock'):s.p=='eat'?(s.chew>0?'chew':'happy'):s.p=='done'?'happy':'idle';
-  const ubiSt=s.p=='done'?'win':hot?'blow':s.p=='cool'?'blow':s.p=='eat'?(s.chew>0?'hold':'happy'):s.p=='bite'?'hold':'idle';
+	 const ubiSt=s.p=='done'?'win':hot?'blow':s.p=='cool'?'blow':s.p=='eat'?(s.chew>0?'blow':'happy'):s.p=='bite'?'hold':'idle';
   if(!catAct(ubiSt,0,hot?-hop:0,{h:255,hz:hot?12:6}))cat(0,0,{key:'h',mood,red:hot?1:s.p=='cool'?s.heat:0,rot:hot?Math.sin(s.t*18)*.09:0,head:s.p=='bite'?Math.sin(Math.min(1,s.t/.6)*3.14)*.16:s.puff>0?.07:hot?Math.sin(s.t*31)*.08:0,sy:hot&&hop<9?.93:1});
   if(s.heat>.05)steam(0,-118,3);
   if(hot){steam(-78,-190,2);steam(78,-190,2)}
@@ -329,7 +326,7 @@ const PROP={help:{walk:'',play:['Tap cepat berkali-kali!','Tahan… lepas saat t
   el(s.cx,G+4,75,10,'#0002');
   let drewP=false;
   if(walking)drewP=catAct('walk',s.cx,G-hop,{h:235,hz:10,rot:Math.sin(s.t*11)*.05,dir:1});
-  else if(s.p=='done')drewP=catAct(s.t<1.1?'win':(Math.floor(T/2.5)%2?'dance':'laugh'),s.cx,G-Math.abs(Math.sin(T*6))*40,{h:235,hz:6});
+  else if(s.p=='done')drewP=catAct(s.t<1.1?'win':'dance',s.cx,G-Math.abs(Math.sin(T*6))*40,{h:235,hz:6});
   else if(ou&&s.t<.8)drewP=catAct('dizzy',s.cx,G-hop,{h:235,frame:Math.floor(T*9)%4,rot:-.3});
   else if(s.p=='play')drewP=catAct(s.mech==1&&s.held?'push':s.mech==0?'tap':'point',s.cx,G-hop,{h:235,hz:s.mech==0?11:7,rot:s.held?-.12:0});
   if(!drewP){if(walking)pose(s.cx,G-hop,'run',{sc:1,rot:Math.sin(s.t*11)*.08});else if(s.p=='done')pose(s.cx,G-Math.abs(Math.sin(T*6))*55,'jump',{sc:1});else cat(s.cx,G-hop,{key:'t',len:1.3,arm:s.p=='play'?(s.held?-.6:-.15+Math.sin(s.v*30)*.25):.9,mood:ou?(s.t<.6?'pain':'dizzy'):s.p=='go'?'shock':s.p=='done'?'happy':walking?'happy':'focus',rot:walking?Math.sin(s.t*11)*.08:ou?-Math.min(.5,s.t)*Math.max(0,1.6-s.t):s.p=='play'&&s.mech==0?s.v*.16:s.held?-.14:0,sy:s.held?1-s.v*.12:1})}
@@ -400,9 +397,9 @@ const BAL={help:{blow:'TAHAN untuk tiup — lepas di zona hijau! 3 ronde',pop:'B
   const balSt=pop?(s.t<.8?'shock':'hurt'):s.hurtT>0?'shock':s.p=='done'?'win':s.held?'blow':'hold';
   if(!catAct(balSt,x,G-hop,{h:245,hz:9,rot:pop?-.15:0}))cat(x,G-hop,{key:'t',arm:pop?(s.p=='done'?-.9:-2.2):.05-s.r*.25,mood:s.p=='done'?'happy':pop?(s.t<.8?'shock':'dizzy'):s.puff>0?'blow':s.v>.8?'shock':'focus',rot:pop?-.18*Math.max(0,1-s.t):s.puff>0?.05:-.03});
   if(!pop){const w=Math.sin(T*40)*Math.max(0,s.r-.75)*5;line([[x+14,my],[bx-R,my]],'#b92f45',7);el(bx+w,my,R,R*1.08,grad(bx,my,R,'#ffc1d0','#d9345c'),INK,3);el(bx-R*.4,my-R*.45,R*.14,R*.24,'#fffa',null,0,.6);
-   const z=[[.55,.78],[.62,.83],[.68,.86]][s.round]||[.68,.86],zx=x+16,zw=180,zy=G-272;
-   line([[zx,zy],[zx+zw,zy]],'#fff4d6',14);line([[zx+z[0]*zw,zy],[zx+z[1]*zw,zy]],'#57b47e',14);el(zx+Math.min(1,s.v)*zw,zy,7,11,'#ef476f',INK,2);
-   txt('Ronde '+(s.round+1)+'/3 — lepas di hijau!',x+60,zy-22,18);s.at=[bx+w,my,R*1.7,s.p=='blow'&&s.held?'TIUP…':''];
+	   const z=[[.55,.78],[.62,.83],[.68,.86]][s.round]||[.68,.86],zx=x+16,zw=180,zy=G-272;
+	   if(H<=W*1.05&&!(typeof matchMedia==='function'&&matchMedia('(max-width:720px)').matches))ruler(zx+zw/2,zy,zw,s.v,'#ef476f',z[0],z[1]);
+	   txt('Ronde '+(s.round+1)+'/3 — lepas di hijau!',x+60,zy-22,18);s.at=[bx+w,my,R*1.7,s.p=='blow'&&s.held?'TIUP…':''];
    }}};
 
 /* ---------- #12 soda dikocok lalu dibuka ---------- */
@@ -493,7 +490,7 @@ sikat:{help:{play:'Geser bolak-balik: gosok giginya!'},init(){Object.assign(s,{p
   s.lx=px;if(s.v>=1)win('Gigi bersih berkilau!')},
 	 draw(){bg(S[cur].bg);const cx=W*.42,mx=cx+4,my=G-132;s.focus=[cx,G-130,165];
 	  const fr=s.p=='done'?3:(s.h?Math.floor(T*10)%4:0),active=s.h&&s.p=='play';
-	  const st=s.p=='done'?'happy':active?'brush':'observe';
+	  const st=s.p=='done'?'happy':active?'blow':'observe';
 	  if(!catAct(st,cx,G+8,{frame:fr,h:246,dir:1}))cat(cx,G,{key:'t',mood:s.p=='done'?'happy':(active?'focus':'idle'),arm:active?-.9:.2});
 	  /* Sikat tidak boleh hilang: properti digambar sebagai benda yang benar-benar
 	     berada di dekat mulut, bergerak bolak-balik mengikuti gerakan gosok. */
@@ -534,49 +531,29 @@ function sprFrames(name){return sprList(name).filter(im=>im.complete&&im.natural
 function drawSpr(name,frame,x,yGround,h,rot){const a=sprFrames(name);if(!a.length)return false;const im=a[((frame%a.length)+a.length)%a.length];
  X.save();X.translate(x,yGround);if(rot)X.rotate(rot);X.drawImage(im,240,360,560,560,-h/2,-h,h,h);X.restore();return true}
 function drawSprDir(bases,frame,x,y,h,rot){for(const b of [].concat(bases)){if(sprFrames(b).length)return drawSpr(b,frame,x,y,h,rot)}return false}
-/* Peta keadaan -> folder sprite (assets/spr). Semua gesture kucing dipakai:
-   tiap state memuat seluruh sudut kamera (depan / samping / serong / belakang)
-   plus pasangan arah _kanan/_kiri, jadi tidak ada folder sprite yang menganggur. */
+/* Peta keadaan -> folder sprite (assets/spr). Arah kiri dibalik urutannya: varian _kiri dicoba dulu. */
 const SPRSTATE={
- idle:['idle','samping_idle_kanan','serong_idle_kanan','belakang_idle_kanan','samping_idle_kiri','serong_idle_kiri','belakang_idle_kiri'],
- walk:['jalan_kanan','samping_jalan_kanan','serong_jalan_kanan','belakang_jalan_kanan','jalan_kiri','samping_jalan_kiri','serong_jalan_kiri','belakang_jalan_kiri'],
- run:['lari_kanan','samping_lari_kanan','serong_lari_kanan','belakang_lari_kanan','lari_kiri','samping_lari_kiri','serong_lari_kiri','belakang_lari_kiri'],
- push:['serong_dorong_kanan','samping_dorong_kanan','belakang_dorong_kanan','dorong_kanan','serong_dorong_kiri','samping_dorong_kiri','belakang_dorong_kiri','dorong_kiri'],
+ idle:['idle'],walk:['jalan_kanan','jalan_kiri'],run:['lari_kanan','lari_kiri'],
+ push:['serong_dorong_kanan','samping_dorong_kanan','dorong_kanan','serong_dorong_kiri','samping_dorong_kiri','dorong_kiri'],
  pull:['tarik_tali_kanan','samping_tarik_kanan','tarik_kanan','tarik_tali_kiri','samping_tarik_kiri','tarik_kiri'],
- pullHard:['tarik_kanan','tarik_tali_kanan','samping_tarik_kanan','tarik_kiri','tarik_tali_kiri','samping_tarik_kiri'],
- blow:['panas','samping_dorong_kanan','belakang_dorong_kiri'],hold:['pegang_depan'],
- point:['bidik_kanan','serong_tunjuk_kanan','samping_tunjuk_kanan','belakang_tunjuk_kanan','bidik_kiri','serong_tunjuk_kiri','samping_tunjuk_kiri','belakang_tunjuk_kiri'],
- observe:['amati_kanan','samping_ngintip_kanan','amati_kiri','samping_ngintip_kiri'],pour:['tuang_kanan','tuang_kiri'],
- lift:['samping_angkat_kanan','serong_angkat_kanan','angkat_atas','belakang_angkat_kanan','samping_angkat_kiri','serong_angkat_kiri','belakang_angkat_kiri'],
- carry:['bawa_nampan_kanan','samping_bawa_kanan','bawa_nampan_kiri','samping_bawa_kiri'],
- sweep:['samping_sapu_kanan','sapu_kanan','samping_sapu_kiri','sapu_kiri'],wash:['cuci'],brush:['sikat_gigi'],
- climb:['manjat_kanan','serong_manjat_kanan','belakang_manjat_kanan','manjat_kiri','serong_manjat_kiri','belakang_manjat_kiri'],
- bike:['gowes_kanan','gowes_kiri'],
- jump:['lompat','samping_lompat_kanan','serong_lompat_kanan','belakang_lompat_kanan','samping_lompat_kiri','serong_lompat_kiri','belakang_lompat_kiri'],
- land:['mendarat'],win:['berhasil'],happy:['senang_love','berhasil'],laugh:['tertawa','senang_love'],
- dance:['joget','serong_joget_kanan','belakang_joget_kanan','serong_joget_kiri','belakang_joget_kiri'],
- hurt:['gagal'],shock:['kaget'],scared:['takut_petir','kaget'],
- dizzy:['terpental_kanan','terpental_kiri'],stumble:['terpental_kiri','gagal'],
- roll:['gelinding_roda_kanan','gelinding_roda_kiri'],
- listen:['dengar_kanan','samping_idle_kanan','serong_idle_kanan','dengar_kiri','samping_idle_kiri','serong_idle_kiri'],
- wait:['jemur_tunggu','idle'],tap:['tap_cepat_kanan','tap_cepat_kiri'],
- sit:['samping_duduk_kanan','samping_duduk_kiri'],
- flash:['sorot_senter_kanan','sorot_senter_kiri'],
- wave:['belakang_lambai_kanan','serong_lambai_kanan','sapa_tap','belakang_lambai_kiri','serong_lambai_kiri'],
+ pullHard:['tarik_kanan','samping_tarik_kanan','tarik_tali_kanan','tarik_kiri'],
+ blow:['panas','samping_dorong_kanan'],hold:['pegang_depan'],point:['bidik_kanan','serong_tunjuk_kanan','belakang_tunjuk_kanan','bidik_kiri'],
+ observe:['amati_kanan','samping_ngintip_kanan','amati_kiri'],pour:['tuang_kanan','tuang_kiri'],
+ lift:['samping_angkat_kanan','angkat_atas','belakang_angkat_kanan','samping_angkat_kiri'],
+ carry:['bawa_nampan_kanan','samping_bawa_kanan','bawa_nampan_kiri'],
+ sweep:['samping_sapu_kanan','sapu_kanan','samping_sapu_kiri'],wash:['cuci'],brush:['sikat_gigi'],
+ climb:['manjat_kanan','manjat_kiri'],bike:['gowes_kanan'],jump:['lompat','samping_lompat_kanan','samping_lompat_kiri'],
+ land:['mendarat'],win:['berhasil'],happy:['senang_love','berhasil'],dance:['joget','serong_joget_kanan','belakang_joget_kanan'],
+ hurt:['gagal'],shock:['kaget'],dizzy:['terpental_kanan','terpental_kiri'],stumble:['terpental_kiri','gagal'],
+ roll:['gelinding_roda_kanan','gelinding_roda_kiri'],listen:['dengar_kanan','samping_idle_kanan','dengar_kiri'],
+ wait:['jemur_tunggu','idle'],tap:['tap_cepat_kanan','tap_cepat_kiri'],sit:['samping_duduk_kanan','samping_duduk_kiri'],
+ flash:['sorot_senter_kanan','sorot_senter_kiri'],wave:['belakang_lambai_kanan','serong_lambai_kanan','sapa_tap'],
  sleep:['tidur'],peek:['samping_ngintip_kanan','samping_ngintip_kiri']};
-/* Aksi santai boleh ganti varian sudut kamera pelan (tiap 5 detik); aksi teknik
-   memakai varian yang stabil per adegan supaya tidak loncat di tengah gerakan. */
-const SPRROT=new Set(['idle','walk','run','jump','dance','win','happy','laugh','wave','observe','listen','sit','peek','wait']);
-const sprHash=n=>{let h=0;for(let i=0;i<n.length;i++)h=(h*31+n.charCodeAt(i))|0;return Math.abs(h)};
-function catAct(state,x,y,o={}){const all=(SPRSTATE[state]||SPRSTATE.idle).slice();
- let cand=all.filter(n=>sprFrames(n).length);if(!cand.length)cand=all;
- if(o.dir<0){const lf=cand.filter(n=>/_kiri$/.test(n));if(lf.length)cand=lf}
- else{const rt=cand.filter(n=>!/_kiri$/.test(n));if(rt.length)cand=rt}
- let vi=0;if(cand.length>1){const seed=sprHash(String(state)+(cur!=null?cur:'')+(o.tag||''));
-  vi=SPRROT.has(state)?(seed+Math.floor(T/5))%cand.length:seed%cand.length}
+function catAct(state,x,y,o={}){let list=(SPRSTATE[state]||SPRSTATE.idle).slice();
+ if(o.dir<0)list.reverse();
  const fr=o.frame!=null?o.frame:Math.floor(T*(o.hz||6));
- return drawSpr(cand[vi%cand.length],fr,x,y+(o.lift||0),o.h||230,o.rot||0)}
-const SPRMAP={eskrim:'wait',termo:'observe',ember:'pour',kincir:'push',weker:'tap',senter:'flash',layang:'lift',jamur:'observe',kapal:'pull',prisma:'point',spons:'push',pasir:'observe',kipas:'push',baterai:'observe',sabun:'wash',karet:'pull',kunci:'pull',tali:'jump',cermin:'point',sepatu:'sit',gelas:'pour',penggaris:'listen',magnet:'pull',lup:'point',teropong:'observe',gasing:'push',yoyo:'lift',parasut:'lift',roketk:'push',banrenang:'blow',botol:'tap',sapu:'sweep',peluit:'blow'};
+ return drawSprDir(list,fr,x,y+(o.lift||0),o.h||230,o.rot||0)}
+const SPRMAP={eskrim:'wait',termo:'observe',ember:'pour',kincir:'push',weker:'tap',senter:'flash',layang:'lift',jamur:'observe',kapal:'pull',prisma:'point',spons:'push',pasir:'observe',kipas:'push',baterai:'observe',sabun:'blow',karet:'pull',kunci:'pull',tali:'jump',cermin:'point',sepatu:'sit',gelas:'pour',penggaris:'listen',magnet:'pull',lup:'point',teropong:'observe',gasing:'push',yoyo:'lift',parasut:'lift',roketk:'push',banrenang:'blow',botol:'tap',sapu:'sweep',peluit:'blow'};
 
 /* ---------- mekanik unik per prop: verb + gerak khas tiap benda ---------- */
 /* --- pasir: partikel beneran — tumpukan, aliran leher, ledakan kocokan pas dibalik di tangan --- */
@@ -676,7 +653,7 @@ const mkMech=(verb,motion,label,winText,tapInc=.16,decay=.06)=>({help:{play:labe
   else if(verb=='holdrelease')farm=s.held?-.4-s.v*.5:-.2;
   else farm=-.2;
   const verbPose={drag:'push',hold:'hold',holdrelease:'pull',tapburst:'tap',alternate:'push',timing:'point'};
-  let sprSt=s.p=='done'?(s.t<1.1?'win':(Math.floor(T/2.5)%2?'dance':'laugh')):s.hurtT>0?(Math.floor(T)%2?'dizzy':'scared'):(SPRMAP[s.key]||verbPose[verb]||'hold');if(s.key=='pasir')sprSt=(s.sand&&s.sand.flipT<1)?'tap':'hold';let drewSpr=false,frA=0;
+  let sprSt=s.p=='done'?(s.t<1.1?'win':'dance'):s.hurtT>0?'dizzy':(SPRMAP[s.key]||verbPose[verb]||'hold');if(s.key=='pasir')sprSt=(s.sand&&s.sand.flipT<1)?'tap':'hold';let drewSpr=false,frA=0;
    if(verb=='tapburst')frA=Math.floor(T*10)%4;
    else if(verb=='hold')frA=s.held?Math.floor(T*9)%4:Math.min(3,Math.floor(s.v*4));else if(verb=='holdrelease')frA=Math.min(3,Math.floor(s.v*4));
    else if(verb=='drag')frA=Math.floor(T*8)%4;
@@ -686,10 +663,10 @@ const mkMech=(verb,motion,label,winText,tapInc=.16,decay=.06)=>({help:{play:labe
    drewSpr=catAct(sprSt,W*.26,G+8,{frame:frA,h:230,dir:1,rot:s.hurtT>0?.15:0});
    if(s.key=='pasir'&&s.sand&&s.sand.flipT<1){const sh2=Math.sin(s.sand.flipT*Math.PI);for(let i=0;i<10;i++){const px2=W*.26+64+Math.sin(T*31+i*2.4)*16*sh2,py2=G-118+Math.cos(T*27+i*1.9)*13*sh2;el(px2,py2,2.4,3.2,'#cf8a4a','#8a5a30',1)}}
    if(!drewSpr)orang(W*.26,s.p=='done'?'happy':(s.held?'focus':'idle'),{arm:farm});
-  if(verb=='timing'&&s.key!='pasir'){const v=Math.sin(T*(2.2+s.hits*.6)),w=130,y=H*.27,zw=(.45-s.hits*.05)*w;line([[W/2-w,y],[W/2+w,y]],'#fff4d6',18);line([[W/2-zw,y],[W/2+zw,y]],'#7fd6a5',18);el(W/2+v*w,y,11,15,'#ef476f',INK,3);txt('Pas '+s.hits+'/3',W/2,y-26,19)}
-   if(s.key=='pasir'){const sd=sandInit(),odd=Math.round(sd.rot/Math.PI)%2!==0,topNow=odd?sd.bot:sd.top;txt('Balikan '+s.hits+'/3',W*.44,G-274,19);if(topNow<=.3&&sd.flipT>=1&&s.p=='play')txt('Habis! Balik!',W*.44,G-246,17,'#2f9e5f')}
-  if(verb=='holdrelease'){const y=H*.27,z=[[.62,.82],[.66,.80],[.70,.78]][s.rounds]||[.70,.78];line([[W/2-130,y],[W/2+130,y]],'#fff4d6',18);line([[W/2-130+z[0]*260,y],[W/2-130+z[1]*260,y]],'#7fd6a5',18);el(W/2-130+s.v*260,y,10,14,'#ef476f',INK,3);txt('Ronde '+(s.rounds+1)+'/3',W/2,y-26,19)}
-  if(verb!='timing'&&verb!='holdrelease')bar(s.v,'Aksi','#ff8fa8',W/2,H*.36)}});
+	  if(verb=='timing'&&s.key!='pasir'){const v=Math.sin(T*(2.2+s.hits*.6)),w=130,y=H*.27,zw=(.45-s.hits*.05)*w;if(H<=W*1.05&&!(typeof matchMedia==='function'&&matchMedia('(max-width:720px)').matches))ruler(W/2,y-2,w*2,v*.5+.5,'#ef476f',.5-zw/w,.5+zw/w);txt('Pas '+s.hits+'/3',W/2,y-26,19)}
+	   if(s.key=='pasir'){const sd=sandInit(),odd=Math.round(sd.rot/Math.PI)%2!==0,topNow=odd?sd.bot:sd.top;txt('Balikan '+s.hits+'/3',W*.44,G-274,19);if(topNow<=.3&&sd.flipT>=1&&s.p=='play')txt('Habis! Balik!',W*.44,G-246,17,'#2f9e5f')}
+	  if(verb=='holdrelease'){const y=H*.27,z=[[.62,.82],[.66,.80],[.70,.78]][s.rounds]||[.70,.78];if(H<=W*1.05&&!(typeof matchMedia==='function'&&matchMedia('(max-width:720px)').matches))ruler(W/2,y-2,260,s.v,'#ef476f',z[0],z[1]);txt('Ronde '+(s.rounds+1)+'/3',W/2,y-26,19)}
+  if(verb!='timing'&&verb!='holdrelease')bar(s.v,'Aksi','#ff8fa8',W*.26,G-270)}});
 const PROP_MECH={
  eskrim:['hold','melt','Tahan: jemur es krim sampai meleleh','Es krim meleleh jadi cair!'],
  termo:['holdrelease','float','Tahan: panaskan, lepas di zona hijau','Pas! Suhu terbaca di zona hijau.'],
@@ -747,7 +724,7 @@ Object.assign(MATERI,{kapal:{help:{walk:'Kucing berjalan ke tali kapal…',play:
   const pawx=s.cx+54,pawy=G-116;
   X.beginPath();X.moveTo(pawx,pawy);X.quadraticCurveTo((pawx+sx-70)/2,Math.min(pawy,wy-36)+24-(s.tens||0)*8,sx-70,wy-28+bobY);X.strokeStyle='#8a6a4a';X.lineWidth=5;X.stroke();
   el(s.cx,G+4,72,10,'#0002');
-  const st=s.hurtT>0?(Math.floor(T)%2?'dizzy':'scared'):s.stam<=0&&s.held?'blow':s.tens>.12?'pull':s.held?'pullHard':'hold';
+  const st=s.hurtT>0?'dizzy':s.stam<=0&&s.held?'blow':s.tens>.12?'pull':s.held?'pullHard':'hold';
   if(!catAct(st,s.cx,G,{h:238,frame:st=='pull'||st=='pullHard'?Math.floor((s.pullPh||0)*4)%4:Math.floor(T*6)%4,dir:1,rot:-(s.tens||0)*.06-(st=='pull'?Math.sin((s.pullPh||0)*6.283)*.05*(s.tens||0):0)}))orang(s.cx,s.tens>.12?'focus':'idle');
   if(s.stam<.25&&s.p=='play')txt('Istirahat dulu!',s.cx+150,G-248,19);
   bar(Math.max(0,Math.min(1,1-(s.shipF-.24)/.58)),'Kapal ke dermaga','#4db8e8',s.cx,G-274)}}});
@@ -795,11 +772,16 @@ function step(dt){clock+=dt;
  s.fx.forEach(drawfx);X.restore();
  if(document.getElementById('sheet')?.style.display!='grid'){const a=s.at;if(a&&s.wt>0)aksi(s.word,a[0],a[1],a[2]);else if(a&&a[3])aksi(a[3],a[0],a[1],a[2]);else if(s.wt>0)aksi(s.word,W/2,G-110,190)}s.at=null;juice();if(0)wave(s.word,W/2,H*.32,Math.min(48,W/(s.word.length*.62+2))*(1+Math.max(0,s.wt-1)*1.6),'#e5484d',6);
  const csz=Math.max(19,Math.round(17*W/Math.max(1,r.width)));
- if(!s.fresh||s.m!=DEMO)wrapText((s.cfg&&s.cfg.title)||S[cur].cap.replace(/^Eksperimen #\d+: /,''),W/2,H*.09,W*.62,csz);
-  if(s.p=='done')guideDone();
-  else{let h=s.fresh?'Ketuk untuk mulai':s.m.help[s.p];if(Array.isArray(h))h=h[s.mech];
-   if(!h){const pl=s.m.help.play;h=Array.isArray(pl)?pl[s.mech]:pl}
-   if(h)cloud(h,W/2,Math.min(H-50,G+66),W*.86,csz,true);guide()}}
+	 const portraitSmall=typeof matchMedia==='function'&&matchMedia('(orientation:portrait) and (max-width:720px)').matches;
+	 /* Di HP instruksi utama dikelola oleh #game-instruction. Judul canvas dan
+	    cloud lama sengaja disembunyikan agar tidak menimpa Menu/ID-EN. */
+	 if(!portraitSmall&&(!s.fresh||s.m!=DEMO))wrapText((s.cfg&&s.cfg.title)||S[cur].cap.replace(/^Eksperimen #\d+: /,''),W/2,H*.09,W*.62,csz);
+	  if(s.p=='done')guideDone();
+	  else{let h=s.fresh?'Ketuk untuk mulai':s.m.help[s.p];if(Array.isArray(h))h=h[s.mech];
+	   if(!h){const pl=s.m.help.play;h=Array.isArray(pl)?pl[s.mech]:pl}
+	   if(h&&portraitSmall)wrapText(h,W/2,H*.14,W*.9,Math.max(16,Math.min(25,csz*.82)));
+	   else if(h)cloud(h,W/2,Math.min(H-50,G+66),W*.86,csz,true);
+	   if(!portraitSmall)guide()}}
 let sy0=0,t0p=0,jumpT=0,activePid=null,activeSrc=null,padCursor=[.5,.5],padPrev={};
 const clamp01=v=>Math.max(0,Math.min(1,v));
 function press(x,y){if(!ac)try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}ac&&ac.resume&&ac.resume();if(!s||paused)return;down=true;sy0=y*H;t0p=clock;

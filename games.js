@@ -658,7 +658,7 @@ function hand(M){if(!CP)return;const s=ST(),[hx,g,o]=CP;CP=null;const w=W(),h=H(
 const SP=A.drawSpr,SPh=238,sprN=(nm,y,rot2,fr)=>SP?SP(nm,fr==null?Math.floor(t0*6):fr,c.x,y,SPh,rot2||0):false;
  let fly=0;if(M===KITE&&s.v>.2)fly=s.v*110;if(done&&/balon|parasut|roket|pesawat|layang/i.test(n))fly=Math.min(150,(s.fl=(s.fl||0)+dt*90));
  if(fly){if(!sprN('angkat_atas',g-fly,Math.sin(t0*2.2)*.16,Math.floor(t0*7)%4))A.pose(c.x+Math.sin(t0*2.2)*16,g-fly-Math.sin(t0*4)*8,done?'jump':'up',{rot:Math.sin(t0*2.2)*.16});return}
- if(done){const j=Math.abs(Math.sin(t0*6));if(!sprN(Math.floor(t0/2.5)%2?'tertawa':'berhasil',g-j*48,0,Math.floor(t0*7)%4))A.pose(c.x,g-j*70,'jump',{sx:1-j*.06+(j<.2?.12:0),sy:1+j*.08-(j<.2?.14:0)});return}
+ if(done){const j=Math.abs(Math.sin(t0*6));if(!sprN('berhasil',g-j*48,0,Math.floor(t0*7)%4))A.pose(c.x,g-j*70,'jump',{sx:1-j*.06+(j<.2?.12:0),sy:1+j*.08-(j<.2?.14:0)});return}
  if(M===JUMP){if(s.jumpT>0){if(!sprN('lompat',c.y,0,Math.floor(t0*9)%4))A.pose(c.x,c.y,'jump',{sy:1.08,sx:.94,rot:(s.jumpT-.45)*.35})}else{const ny=g-Math.abs(Math.sin(t0*10))*14;if(!sprN(x<c.x?'lari_kiri':'lari_kanan',ny,0,Math.floor(t0*14)%4))A.pose(c.x,ny,'run',{rot:Math.sin(t0*10)*.06})}return}
  if(far>26||(M===STEER&&far>5)){if(!sprN(x<c.x?'lari_kiri':'lari_kanan',oy,0,Math.floor(t0*13)%4))A.pose(c.x,oy,'run',{flip:x<c.x,rot:Math.sin(t0*16)*.09});return}
  if(c.y-y>22){if(!sprN('lompat',c.y,0,Math.floor(t0*7)%4))A.pose(c.x,c.y,'jump',{sy:1.14,sx:.9,flip:dir<0});return}
@@ -672,7 +672,7 @@ const SP=A.drawSpr,SPh=238,sprN=(nm,y,rot2,fr)=>SP?SP(nm,fr==null?Math.floor(t0*
  else if(M===CHARGE&&tap)arm=a+Math.sin(t0*28)*.55;
  else if(tap&&age<.14){arm=a-1.3*(1-age/.14);ex={rot:-.12*dir}}
  const sea=(ex.mood||o.mood);let sprState=sea=='happy'?'happy':sea=='shock'?'shock':sea=='dizzy'?'dizzy':sea=='pain'||sea=='blow'?'blow':'idle';
-  if(s.hurt>0)sprState=Math.floor(t0)%2?'dizzy':'scared';
+  if(s.hurt>0)sprState='dizzy';
   else if(blow)sprState='blow';
   else if(M===POUR||M===FEED)sprState='pour';
   else if(M===MAGNET)sprState='pull';
