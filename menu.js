@@ -186,7 +186,7 @@ const house=(d,gi,slot)=>{const HS=420;const [rx,ry,px,py]=POS_T[slot],L=Math.mi
  return `<img class="rumah" src="assets/${HOUSE_F[slot]}.png" alt="" style="left:${rx}px;top:${ry}px"><button class="lot slotbtn" data-i="${gi}" aria-label="${d[2]}" style="left:${L}px;top:${T}px;width:${R-L}px;height:${B-T}px"></button><div class="papan" style="left:${px}px;top:${py}px;font-size:${fs}px"><span class="in">${imgHtml}<span class="pt">${title}</span></span>${(done[tab+d[0]]||(d[9]&&done[tab+'g500-'+d[9].id]))?'<span class="done">✓</span>':''}</div>`};
 function scene(){
  const all=list_(),pages=Math.max(1,Math.ceil(all.length/4));if(pg>=pages)pg=pages-1;
- if(innerWidth<=720){
+ if(innerWidth<=720||(innerHeight>innerWidth&&innerWidth<=900)){
   const items=all.slice(pg*4,pg*4+4).map((d,j)=>{const ic=ICON[d[2]],title=(window.CWT||((x)=>x))(shortTitle(d[2]));return `<button class="mobile-exp" data-i="${pg*4+j}">${ic?`<span class="mobile-exp-icon"><img src="${ic}" alt=""></span>`:''}<span class="mobile-exp-title">${title}</span><small>${(window.CWT||((x)=>x))('Eksperimen')} ${pg*4+j+1}</small></button>`}).join('');
   const pager=all.length>4?`<button class="pgbtn pgprev" aria-label="Halaman sebelumnya"${pg==0?' disabled':''}><span class="in">‹</span></button><button class="pgbtn pgnext" aria-label="Halaman berikutnya"${pg==pages-1?' disabled':''}><span class="in">›</span></button><div class="pglabel"><span class="in">${pg+1} / ${pages}</span></div>`:'';
   return `<div class="stagewrap mobile-stagewrap"><div class="stage mobile-stage"><div class="mobile-list">${items}</div>${pager}</div></div>`;
