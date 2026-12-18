@@ -160,7 +160,15 @@ const fit=()=>{const root=document.documentElement,h1=document.querySelector('#m
  document.body.classList.toggle('cwfull',full);
  const availH=Math.max(150,innerHeight-top-bot),s=Math.min(innerWidth/SW,availH/SH);
  root.style.setProperty('--s',s);root.style.setProperty('--fitTop',top+'px');root.style.setProperty('--fitBot',bot+'px')};
-addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,80));addEventListener('load',fit);if(window.visualViewport)visualViewport.addEventListener('resize',fit);fit();
+/* Kecilkan font label sampai teks muat penuh: tidak ada teks terpotong / keluar kotak. */
+function fitLabels(){
+ document.querySelectorAll('#mn .papan .pt, #mn .mobile-exp small').forEach(el=>{
+  const cs=getComputedStyle(el);if(!el.dataset.fs)el.dataset.fs=parseFloat(cs.fontSize)||19;
+  let fs=+el.dataset.fs;el.style.fontSize=fs+'px';
+  let n=0;while((el.scrollWidth>el.clientWidth+1||el.scrollHeight>el.clientHeight+1)&&fs>8&&n++<80){fs-=.5;el.style.fontSize=fs+'px'}
+ });
+}
+addEventListener('resize',()=>{fit();fitLabels()});addEventListener('orientationchange',()=>setTimeout(()=>{fit();fitLabels()},80));addEventListener('load',()=>{fit();fitLabels()});if(window.visualViewport)visualViewport.addEventListener('resize',()=>{fit();fitLabels()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitLabels());fit();
 const POS_T=[[51,46,165,398],[341,106,455,458],[631,36,745,388],[921,101,1035,453]];
 const HOUSE_F=['rumah_sd','rumah_smp','rumah_sma','rumah_geometri'];
 let pg=0,slideDir=0;
@@ -193,7 +201,7 @@ function menu(){close();window.CW500_ACTIVE=null;paused=true;mn.style.display='f
  const tr=window.CWT||((x)=>x), labels={SD:'SD',SMP:'SMP',SMA:'High school',GEOMETRI:'Geometry',CODING:'Coding'};
  mn.innerHTML=`<h1><span class="logo" role="img" aria-label="EduCatch"><img class="lc" src="assets/icon_cat.png" alt=""><span><img src="assets/logo_0.png" alt="" style="--i:0"><img src="assets/logo_1.png" alt="" style="--i:1"><img src="assets/logo_2.png" alt="" style="--i:2"><img src="assets/logo_3.png" alt="" style="--i:3"><img src="assets/logo_4.png" alt="" style="--i:4"><img src="assets/logo_5.png" alt="" style="--i:5"><img src="assets/logo_6.png" alt="" style="--i:6"><img src="assets/logo_7.png" alt="" style="--i:7"></span></span></h1>${scene()}<div class="tabs">${[['SD',LV[0]],['SMP',LV[1]],['SMA',LV[2]],['GEOMETRI',''],['CODING','']].map(([t,src])=>`<button class="${t==tab?'on':''}" data-tab="${t}">${src?`<img src="${src}" alt="" width="32" height="32">`:`<span style="display:block;width:24px;height:24px;margin:auto">${window.CWSPRITES?CWSPRITES.svg('segienam','#ffffff',false):''}</span>`}<br>${tr(labels[t])}</button>`).join('')}</div>`;
  mn.querySelector('h1').insertAdjacentHTML('afterend',`<div class="exp-count" aria-label="${tr('Jumlah eksperimen')}">${DB[tab].length} ${tr('eksperimen')}</div>`);
- fit();requestAnimationFrame(fit);
+ fit();requestAnimationFrame(()=>{fit();fitLabels()});fitLabels();
  mn.querySelectorAll('.tabs button').forEach((b,i)=>b.onclick=()=>{const nm=b.dataset.tab||['SD','SMP','SMA','GEOMETRI','CODING'][i];if(nm=='CODING'){ACT.play('tap');codingMenu();return}tab=nm;pg=0;ACT.play('tap');menu()});
  mn.querySelectorAll('.lot').forEach(b=>b.onclick=()=>{const gi=+b.dataset.i;ACT.play('meow');start(gi)});
  const sw=mn.querySelector('.stagewrap'),track=mn.querySelector('.track'),stageEl=mn.querySelector('.stage'),pages=Math.max(1,Math.ceil(DB[tab].length/4));

@@ -21,6 +21,9 @@ document.documentElement.setAttribute('data-locale',LOC);
 
 /* ---------------- exact dictionary: Indonesian -> English ---------------- */
 const EXACT={
+/* judul kartu eksperimen utama */
+'Ubi Panas':'Hot Potato','Balon':'Balloon','Es Batu':'Ice Cube','Telur':'Egg','Soda':'Soda','Lilin':'Candle','Tangga':'Ladder','Sepeda':'Bicycle',
+'Parabola':'Parabola','Gaya Angkat':'Lift Force','Gaya Hambat':'Drag Force','Pusat Massa':'Centre of Mass','Lingkaran':'Circle','Segitiga':'Triangle','Persegi':'Square','Sudut Siku-siku':'Right Angle',
 /* header / static page */
 'Eksperimen seru hari ini, pelajaran IPA & fisika besoknya. Nonton, lalu main pakai joystick!':'Fun experiments today, science & physics lessons tomorrow. Watch, then play with the joystick!',
 'Animasi edukasi kucing konyol bergaya kertas potong. Tiap adegan memuat kartu pelajaran IPA atau fisika di dalam gambar.':'A silly paper-cutout cat educational animation. Every scene holds a science or physics lesson card inside the picture.',
